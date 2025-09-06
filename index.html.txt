@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чистота и комфорт - сервис выноса мусора</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+  <!-- Hero -->
+  <section class="bg-green-600 text-white text-center py-20">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Чистота и комфорт — без лишних забот!</h1>
+    <p class="text-lg md:text-xl mb-6">Мы выносим ваш мусор и доставляем продукты прямо к двери.<br>Всего <span class="font-bold">2500 ₸ в месяц</span></p>
+    <a href="#form" class="bg-white text-green-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-200 transition">Подключить сервис</a>
+  </section>
+
+  <!-- Как работает -->
+  <section class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Как работает сервис</h2>
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="text-green-600 text-5xl mb-4">1</div>
+        <p>Оформляете подписку один раз на месяц.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="text-green-600 text-5xl mb-4">2</div>
+        <p>Мы ежедневно забираем мусор в удобное для вас время.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="text-green-600 text-5xl mb-4">3</div>
+        <p>Курьер доставляет продукты прямо в ваш персональный ящик.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Тариф -->
+  <section class="bg-green-100 py-16">
+    <div class="max-w-3xl mx-auto text-center px-4">
+      <h2 class="text-3xl font-bold mb-6">Тариф «Старт» — 2500 ₸/мес</h2>
+      <p class="mb-6">Ежедневный вынос мусора + бесплатное первое подключение.<br>Доставка продуктов оплачивается отдельно.</p>
+      <a href="#form" class="bg-green-600 text-white px-6 py-3 rounded-full shadow hover:bg-green-700 transition">Подключить сервис</a>
+    </div>
+  </section>
+
+  <!-- Форма заявки -->
+  <section id="form" class="max-w-lg mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-8">Оставьте заявку</h2>
+    <form id="orderForm" class="bg-white p-6 rounded-2xl shadow space-y-4">
+      <input type="text" id="name" placeholder="Ваше имя" class="w-full p-3 border rounded-lg" required>
+      <input type="text" id="address" placeholder="Ваш адрес" class="w-full p-3 border rounded-lg" required>
+      <input type="tel" id="phone" placeholder="Телефон (WhatsApp)" class="w-full p-3 border rounded-lg" required>
+      <textarea id="comment" placeholder="Комментарий" class="w-full p-3 border rounded-lg"></textarea>
+      <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">Отправить в WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-100 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Частые вопросы</h2>
+      <div class="space-y-4">
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h3 class="font-semibold">Что если мусор будет пахнуть?</h3>
+          <p>Каждый клиент получает чистый контейнер, мы забираем его каждый день — запаха не будет.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h3 class="font-semibold">Нужно ли присутствовать дома?</h3>
+          <p>Нет, мы забираем мусор и доставляем продукты через ваш персональный ящик у двери.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h3 class="font-semibold">Можно отказаться в любой момент?</h3>
+          <p>Да, подписку можно отменить в течение суток.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-600 text-white text-center py-6">
+    <p>© 2025 Чистота и Комфорт. Все права защищены.</p>
+    <p>Связаться с нами: +7 700 123 45 67</p>
+  </footer>
+
+  <!-- Script WhatsApp -->
+  <script>
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const address = document.getElementById('address').value;
+      const phone = document.getElementById('phone').value;
+      const comment = document.getElementById('comment').value;
+
+      const message = `Здравствуйте! Хочу подключить сервис.%0AИмя: ${name}%0AАдрес: ${address}%0AТелефон: ${phone}%0AКомментарий: ${comment}`;
+      const whatsappUrl = `https://wa.me/77001234567?text=${message}`; // ЗАМЕНИ на свой номер
+
+      window.open(whatsappUrl, '_blank');
+    });
+
+    // Анимация появления блоков
+    ScrollReveal().reveal('section', {
+      distance: '50px',
+      duration: 800,
+      easing: 'ease-out',
+      origin: 'bottom',
+      interval: 100
+    });
+  </script>
+</body>
+</html>
